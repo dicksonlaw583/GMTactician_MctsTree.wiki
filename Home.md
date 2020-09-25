@@ -5,6 +5,7 @@ Welcome to the GMTactician MCTS Devkit wiki!
 - [Defining Your Game](Defining-Your-Game)
 - [Customizing Tree Evaluation](Customizing-Tree-Evaluation)
 - [Configurations](Configurations)
+- [Running Your Tree](Running-Your-Tree)
 
 ## Reference
 

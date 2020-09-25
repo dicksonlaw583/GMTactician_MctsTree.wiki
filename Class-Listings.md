@@ -15,7 +15,7 @@
 
 ### Evaluation
 
-- `evaluate(maxPlies, maxPlayouts, <maxTime>)`: Evaluate this MCTS tree for up to the given number of playouts. Return the number of playouts actually done.
+- `evaluate(maxPlies, maxPlayouts, <maxTime>)`: Evaluate this MCTS tree for up to the given number of playouts, with up to `maxPlies` plies per playout (0 for unlimited plies). Return the number of playouts actually done.
 - `evaluateInBackground(maxPlies, maxPlayouts, <maxTime>, <callback>)`: Evaluate this MCTS tree in the background. Return the instance ID of the daemon.
 - `evaluateTick()`: Make one playout ply or one expansion. Return true when a playout is just completed or a leaf node gets selected, false otherwise.
 - `evaluateReset()`: Reset the evaluation state back to original, clear the selection path, and stop the playout if any.
@@ -25,7 +25,7 @@
 - `getBestMove()`: Return the move that the MCTS tree thinks is the best (i.e. most visited).
 - `getBestMoveSequence(<n>)`: Return an array of moves that the MCTS tree believes is optimal for all players.
 - `getRankedMoves(<n>)`: Return an array of moves, ranked top-to-bottom by how good the MCTS tree thinks it is (i.e. number of visits).
-- `getRankedMovesVerbose(<n>)`: Return a 2D array of moves and associated properties; each row is [<move>, <number of visits>, <equity>, <weight>].
+- `getRankedMovesVerbose(<n>)`: Return a 2D array of moves and associated properties; each row is `[move, number of visits, equity, weight]`.
 - `reroot(moves)`: Re-root the tree to the state that results from making the given sequence of moves from the root state. Return whether at least some part of the original subtree is still valid.
 
 ### User-Configurable Actions and Prefabs
@@ -49,7 +49,7 @@
     - `rollUniform(node)`: Choose each children at uniform distribution, ignore their weights.
 - `select(node)`: Return the selected child of the given node.
     - `selectDefault(node)`: (default) Choose the child with the highest weight.
-    - `selectNoisy(node)`: Choose a random child `settings.selectNoise` amount of the time (should be in [0, 1]), and the highest weighted child the rest of the time.
+    - `selectNoisy(node)`: Choose a random child `settings.selectNoise` amount of the time (should be in [0, 1]), and the highest weighted child the rest of the time. More noise tends to result in worse play.
 
 ## `MctsNode(move, lastPlayer, player)`
 
@@ -64,3 +64,20 @@
 | `weight` | `real` or `undefined` | The selection weight of the current node. |
 
 - `toString()`: Return a rough string summary of this node.
+
+## `__obj_gmtactician_mcts_daemon__` (Object)
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `bestMove` | `Move` or `undefined` | The move that this daemon thinks is the best, if available. |
+| `callback` | `method` or `undefined` | A method taking a single `Move` that should be run when evaluation is complete. If defined, self-destruct on completion unless it returns true. |
+| `congestionFactor` | `real` | If `fps_real` (native) or `fps` (HTML5) falls below this times `room_speed`, the MCTS Daemon will enter congestion control. |
+| `congestionCut` | `real` | The fraction of the current ticks per step rate to cut while in congestion control. Should be strictly between 0 and 1. |
+| `donePlayouts` | `int` | Number of playouts already evaluated. |
+| `maxPlayouts` | `int` | Total number of playouts assigned to this daemon. |
+| `maxTime` | `int` | Maximum number of milliseconds that this daemon is allowed to run. |
+| `progress` | `real` | Evaluation progress in 0-1 range (0=just started, 1=done). |
+| `ready` | `bool` | Whether this daemon is done evaluating the tree. |
+| `slowStartIncrement` | `int` | The increase in the current ticks per step rate while out of congestion control. |
+| `startTime` | `int` | Number of milliseconds elapsed since startup when this daemon was created. |
+| `tree` | `MctsTree` | The tree being evaluated. |

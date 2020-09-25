@@ -2,6 +2,12 @@
 
 This library ships with a generic MCTS Tree. To tie it to your game, you must inherit from `MctsTree` and make adjustments to it as is applicable.
 
+```
+function YourGameMcts(_state) : MctsTree(_state) constructor {
+    ...
+}
+```
+
 ## Customizing Interpretation of `PlayoutResult`
 
 **Note: If you choose to use a number in the 0-1 range to represent `PlayoutResult`, you may skip this step as the default `interpret(playoutResult, player)` is designed for it.**
