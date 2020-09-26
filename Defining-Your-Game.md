@@ -53,7 +53,7 @@ Use numbers 0-8 to represent each square of the board.
 
 ## `Player`
 
-Use 0 to represent O and 1 to represent X. The opponent of player `p` is then `1-p`.
+Use 0 to represent O and 1 to represent X. The opponent of player `p` is then `1-p`. Also use -1 to denote an unoccupied square.
 
 ## `Memo`
 
