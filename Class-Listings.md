@@ -32,6 +32,7 @@
 
 - `expand()`: Return an array of moves to explore from the current internal state.
     - `expandDefault()`: (default) Expand all moves returned by `state.getMoves()` in order.
+    - `expandFrac()`: Expand only `settings.expandFrac` of all moves returned by `state.getMoves()`. `settings.expandFrac` must be greater than 0 (no move expanded) and less than or equal to 1 (all moves expanded). Lower values help accelerate the evaluation, but increase the risk of missing a good move (which may be useful if you want a weaker AI on purpose).
     - `expandShuffled()`: Same as the standard expand, but the array is shuffled. This helps alleviate move biases when evaluating with few playouts.
 - `interpret(playoutResult, player)`: Return a numeric reward from the perspective of the specified player.
     - `interpretDefault(playoutResult, player)`: (default) Return `playoutResult` for player 1 and `1-playoutResult` for player 0, with values in between interpolated.
