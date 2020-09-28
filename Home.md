@@ -11,3 +11,4 @@ Welcome to the GMTactician MCTS Devkit wiki!
 
 - [Class Listings](Class-Listings)
 - [Wikipedia Article on MCTS](https://en.wikipedia.org/wiki/Monte_Carlo_tree_search)
+- [Connect-4 Example](https://github.com/dicksonlaw583/GMTactician_MctsTree_Connect4)
