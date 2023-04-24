@@ -1,6 +1,6 @@
 # Defining Your Game
 
-To implement this library, first you must define the rules of your game in terms of 5 elementary user-specified types.
+To implement this library, first you must define the rules of your game in terms of 5 elementary developer-specified types.
 
 ## `Move`
 
@@ -28,7 +28,7 @@ A state is a typed struct representing the current layout of the game, as well a
 | `getMemo()` | `Memo` | Return a memo from the current state. |
 | `clone()` | `State` | Return an exact copy of the current state. |
 | `isFinal()` | `bool` | Return whether the current state represents a finished game. |
-| `getMoves()` | `Move[]` | Return an array of moves possible from the current state. You may assume that the game is not already over. |
+| `getMoves()` | `Array<Move>` | Return an array of moves possible from the current state. You may assume that the game is not already over. |
 | `getRandom()` | `Move` | Return a random outcome from the current state. You may assume that the game is not already over and will be controlled next by the randomizer. **Only mandatory for games involving randomization.** |
 | `getCurrentPlayer()` | `Player` or `undefined` | Return who is the current player. If a randomization is pending, return `undefined` instead. |
 | `isLegal(move)` | `bool` | Return whether the given move is legal given the current state. You may assume that the game is not already over. |
