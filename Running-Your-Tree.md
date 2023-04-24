@@ -56,8 +56,8 @@ This mode is best suited for user-facing applications.
 After evaluation is done, you can use any of these functions to get the MCTS tree's opinion on what move is best.
 
 - `getBestMove()`: Return the move that the MCTS tree thinks is the best (i.e. most visited).
-- `getBestMoveSequence(<n>)`: Return an array of moves in sequence that the MCTS tree believes is optimal for all players.
-- `getRankedMoves(<n>)`: Return an array of moves, ranked top-to-bottom by how good the MCTS tree thinks it is (i.e. number of visits).
-- `getRankedMovesVerbose(<n>)`: Return a 2D array of moves and associated properties; each row is `[move, number of visits, equity, weight]`.
+- `getBestMoveSequence([n])`: Return an array of up to n subsequent moves that the MCTS tree believes is optimal for all players. Default: Go as far as the tree could read.
+- `getRankedMoves([n])`: Return an array of up to n candidate next moves, ranked top-to-bottom by how good the MCTS tree thinks it is (i.e. number of visits). Default: Return all evaluated candidate next moves.
+- `getRankedMovesVerbose([n])`: Return a 2D array of up to n candidate next moves and associated properties; each row is `[move, number of visits, equity, weight]`. Default: Return all evaluated candidate next moves.
 
 Asynchronous mode also allows you to use a callback to automatically get the result of `getBestMove()`.
